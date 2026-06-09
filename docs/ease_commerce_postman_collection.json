@@ -1,0 +1,173 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+    "name": "Ease Commerce Logistics API",
+    "description": "Postman Collection for the Ease Commerce pluggable logistics backend API. Supports auto-generated Order IDs and daily invoice numbers.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Create Single Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courier_partner\": \"urbanebolt\",\n  \"declared_value\": 120.00,\n  \"item_description\": \"Science Textbook\",\n  \"collectable_value\": 0,\n  \"dimensions\": {\n    \"length\": 12,\n    \"breadth\": 10,\n    \"height\": 4\n  },\n  \"weight\": 0.85,\n  \"service_type\": \"SDD\",\n  \"payment_mode\": \"PREPAID\",\n  \"shipper\": {\n    \"name\": \"Alpha Distributors\",\n    \"address\": \"B-12, Sector 58\",\n    \"city\": \"Noida\",\n    \"state\": \"Uttar Pradesh\",\n    \"country\": \"INDIA\",\n    \"pincode\": \"122017\",\n    \"mobile\": \"9999988888\",\n    \"email\": \"distributors@alpha.com\"\n  },\n  \"consignee\": {\n    \"name\": \"Jeet Zaveri\",\n    \"address\": \"102, Green Avenue, Surat\",\n    \"city\": \"Surat\",\n    \"state\": \"Gujarat\",\n    \"country\": \"INDIA\",\n    \"pincode\": \"122001\",\n    \"mobile\": \"9888877777\",\n    \"email\": \"jeet@zaveri.com\"\n  },\n  \"invoice\": {\n    \"date\": \"2026-06-08\",\n    \"value\": 120.00\n  },\n  \"item_quantity\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            },
+            "description": "Creates a single shipment order. The order_id and invoice.number are generated automatically on the backend."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Bulk Orders",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"courier_partner\": \"urbanebolt\",\n    \"declared_value\": 120.00,\n    \"item_description\": \"Science Textbook\",\n    \"collectable_value\": 0,\n    \"dimensions\": {\n      \"length\": 12,\n      \"breadth\": 10,\n      \"height\": 4\n    },\n    \"weight\": 0.85,\n    \"service_type\": \"SDD\",\n    \"payment_mode\": \"PREPAID\",\n    \"shipper\": {\n      \"name\": \"Alpha Distributors\",\n      \"address\": \"B-12, Sector 58\",\n      \"city\": \"Noida\",\n      \"state\": \"Uttar Pradesh\",\n      \"country\": \"INDIA\",\n      \"pincode\": \"122017\",\n      \"mobile\": \"9999988888\",\n      \"email\": \"distributors@alpha.com\"\n    },\n    \"consignee\": {\n      \"name\": \"Jeet Zaveri\",\n      \"address\": \"102, Green Avenue, Surat\",\n      \"city\": \"Surat\",\n      \"state\": \"Gujarat\",\n      \"country\": \"INDIA\",\n      \"pincode\": \"122001\",\n      \"mobile\": \"9888877777\",\n      \"email\": \"jeet@zaveri.com\"\n    },\n    \"invoice\": {\n      \"date\": \"2026-06-08\",\n      \"value\": 120.00\n    },\n    \"item_quantity\": 1\n  },\n  {\n    \"courier_partner\": \"urbanebolt\",\n    \"declared_value\": 150.00,\n    \"item_description\": \"Chemistry Textbook\",\n    \"collectable_value\": 150.00,\n    \"dimensions\": {\n      \"length\": 15,\n      \"breadth\": 12,\n      \"height\": 5\n    },\n    \"weight\": 1.10,\n    \"service_type\": \"NDD\",\n    \"payment_mode\": \"COD\",\n    \"shipper\": {\n      \"name\": \"Alpha Distributors\",\n      \"address\": \"B-12, Sector 58\",\n      \"city\": \"Noida\",\n      \"state\": \"Uttar Pradesh\",\n      \"country\": \"INDIA\",\n      \"pincode\": \"122017\",\n      \"mobile\": \"9999988888\",\n      \"email\": \"distributors@alpha.com\"\n    },\n    \"consignee\": {\n      \"name\": \"Aarav Shah\",\n      \"address\": \"405, Blue Sky Apartments, Ahmedabad\",\n      \"city\": \"Ahmedabad\",\n      \"state\": \"Gujarat\",\n      \"country\": \"INDIA\",\n      \"pincode\": \"380009\",\n      \"mobile\": \"9777766666\",\n      \"email\": \"aarav@shah.com\"\n    },\n    \"invoice\": {\n      \"date\": \"2026-06-08\",\n      \"value\": 150.00\n    },\n    \"item_quantity\": 1\n  }\n]"
+            },
+            "url": {
+              "raw": "{{base_url}}/orders/bulk",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders",
+                "bulk"
+              ]
+            },
+            "description": "Submits up to 100 orders to be created concurrently in the background. Returns a batch_id immediately."
+          },
+          "response": []
+        },
+        {
+          "name": "Track Order Shipment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/orders/{{order_id}}/track",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders",
+                "{{order_id}}",
+                "track"
+              ]
+            },
+            "description": "Fetches tracking history and logs for the provided order_id."
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Order Shipment",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/orders/{{order_id}}/cancel",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders",
+                "{{order_id}}",
+                "cancel"
+              ]
+            },
+            "description": "Cancels shipment of the order with the courier partner."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Batches",
+      "item": [
+        {
+          "name": "Get Batch Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/batches/{{batch_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "batches",
+                "{{batch_id}}"
+              ]
+            },
+            "description": "Checks processing status and individual results for a bulk order batch."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:3000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "order_id",
+      "value": "EASE_ORDER_0102",
+      "type": "string"
+    },
+    {
+      "key": "batch_id",
+      "value": "e3247569-2f09-45b0-ba15-6c1964f1da94",
+      "type": "string"
+    }
+  ]
+}

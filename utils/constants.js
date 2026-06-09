@@ -1,0 +1,37 @@
+const ORDER_STATUS = {
+    CREATED: 'CREATED',
+    PICKED_UP: 'PICKED_UP',
+    IN_TRANSIT: 'IN_TRANSIT',
+    DELIVERED: 'DELIVERED',
+    CANCELLED: 'CANCELLED',
+    FAILED: 'FAILED'
+};
+
+const PAYMENT_MODE = {
+    COD: 'COD',
+    PREPAID: 'PREPAID'
+};
+
+const SERVICE_TYPE = {
+    SDD: 'SDD',
+    NDD: 'NDD'
+};
+
+const BATCH_STATUS = {
+    PENDING: 'PENDING',
+    PROCESSING: 'PROCESSING',
+    COMPLETED: 'COMPLETED',
+    FAILED: 'FAILED'
+};
+
+const COURIER_PARTNERS = {
+    URBANEBOLT: 'urbanebolt'
+};
+
+module.exports = {
+    ORDER_STATUS,
+    PAYMENT_MODE,
+    SERVICE_TYPE,
+    BATCH_STATUS,
+    COURIER_PARTNERS
+};
